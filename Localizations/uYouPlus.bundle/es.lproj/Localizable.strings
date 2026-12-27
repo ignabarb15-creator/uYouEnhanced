@@ -188,6 +188,8 @@
 "HIDE_UPCOMING_STREAMS_DESC" = "Hides upcoming streams and premieres from feeds. App restart is required.";
 "HIDE_CHIP_BAR" = "Ocultar barra superiorm";
 "HIDE_CHIP_BAR_DESC" = "Oculta la barra superior de las fuentes de inicio (Tendencias, Música, Juegos...) y de suscripción (Todos los vídeos, Seguir viendo...). Es necesario reiniciar la aplicación.";
+"ONLY_HOME_AND_SUBS_TABS" = "Solo Inicio y Suscripciones arriba";
+"ONLY_HOME_AND_SUBS_TABS_DESC" = "Quita Música, En directo, Pódcasts y las demás pestañas de arriba en Inicio. Es necesario reiniciar la aplicación.";
 "SETTINGS_MENUS_CHANNELS" = "Menús y canales";
 "HIDE_PLAY_NEXT_IN_QUEUE" = "Ocultar \"Reproducir siguiente en cola\"";
 "HIDE_PLAY_NEXT_IN_QUEUE_DESC" = "";

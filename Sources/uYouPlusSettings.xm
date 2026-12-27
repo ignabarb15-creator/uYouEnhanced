@@ -1083,6 +1083,7 @@ NSString *cacheDescription = [NSString stringWithFormat:@"%@", GetCacheSize()];
     SWITCH2(LOC(@"HIDE_WATCH_MORE_SHORTS"), LOC(@"HIDE_WATCH_MORE_SHORTS_DESC"), kHideWatchMoreShorts);
     SWITCH2(LOC(@"HIDE_UPCOMING_STREAMS"), LOC(@"HIDE_UPCOMING_STREAMS_DESC"), kHideUpcomingStreams);
     SWITCH(LOC(@"HIDE_CHIP_BAR"), LOC(@"HIDE_CHIP_BAR_DESC"), kHideChipBar);
+    SWITCH2(LOC(@"ONLY_HOME_AND_SUBS_TABS"), LOC(@"ONLY_HOME_AND_SUBS_TABS_DESC"), kOnlyHomeAndSubsTabs);
 
     group = [page addGroup:LOC(@"SETTINGS_MENUS_CHANNELS")];
     SWITCH(LOC(@"HIDE_PLAY_NEXT_IN_QUEUE"), LOC(@"HIDE_PLAY_NEXT_IN_QUEUE_DESC"), kHidePlayNextInQueue);

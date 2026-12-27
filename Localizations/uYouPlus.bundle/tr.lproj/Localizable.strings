@@ -188,6 +188,8 @@
 "HIDE_UPCOMING_STREAMS_DESC" = "Hides upcoming streams and premieres from feeds. App restart is required.";
 "HIDE_CHIP_BAR" = "Üst çubuğu gizle";
 "HIDE_CHIP_BAR_DESC" = "Ana sayfa ve abonelik akışlarında üst çubuğu gizler (ör. Tüm videolar, İzlemeye devam et, vb.)";
+"ONLY_HOME_AND_SUBS_TABS" = "Only Home and Subs at the top";
+"ONLY_HOME_AND_SUBS_TABS_DESC" = "Removes Music, Live, Podcasts and the other tabs at the top of Home. App restart is required.";
 "SETTINGS_MENUS_CHANNELS" = "Menüler ve kanallar";
 "HIDE_PLAY_NEXT_IN_QUEUE" = "\"Sonraki sırada oynat\" düğmesini gizle";
 "HIDE_PLAY_NEXT_IN_QUEUE_DESC" = "";

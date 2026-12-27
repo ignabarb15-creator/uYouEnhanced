@@ -171,6 +171,7 @@ static NSString *const kDisableHints = @"disableHints_enabled";
 static NSString *const kHideiSponsorBlockButton = @"hideiSponsorBlockButton_enabled";
 static NSString *const kNativeShareSheet = @"nativeShareSheet_enabled";
 static NSString *const kHideMessagesButton = @"hideMessagesButton_enabled";
+static NSString *const kOnlyHomeAndSubsTabs = @"onlyHomeAndSubsTabs_enabled";
 static NSString *const kHideChipBar = @"hideChipBar_enabled";
 static NSString *const kShowNotificationsTab = @"showNotificationsTab_enabled";
 static NSString *const kHidePlayNextInQueue = @"hidePlayNextInQueue_enabled";
