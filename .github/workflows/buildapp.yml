@@ -143,7 +143,7 @@ concurrency:
 jobs:
   build:
     name: Build uYouEnhanced
-    runs-on: macos-26-intel
+    runs-on: macos-26
     permissions:
       contents: write
     env:
@@ -161,7 +161,8 @@ jobs:
       # So only install what the runner doesn't already have.
       - name: Install Dependencies
         run: |
-          curl -fsSL -o /usr/local/bin/ldid https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_macosx_x86_64
+          sudo mkdir -p /usr/local/bin && sudo chown "$USER" /usr/local/bin
+          curl -fsSL -o /usr/local/bin/ldid https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_macosx_arm64
           chmod +x /usr/local/bin/ldid
           HOMEBREW_NO_INSTALL_UPGRADE=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 brew install make
         timeout-minutes: 15
@@ -262,7 +263,7 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: main/modules/ffmpeg
-          key: ffmpegkit-${{ runner.os }}-${{ runner.arch }}-v9.0.2-${{ hashFiles('main/tools/fetch-ffmpegkit.sh') }}
+          key: ffmpegkit-${{ runner.os }}-X64-v9.0.2-${{ hashFiles('main/tools/fetch-ffmpegkit.sh') }}
 
       - name: Build FFmpegKit from source
         if: ${{ steps.ffmpeg_cache.outputs.cache-hit != 'true' }}
