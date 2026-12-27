@@ -212,6 +212,8 @@
 "SETTINGS_OTHER_CONTROLS" = "Další ovládací prvky";
 "HIDE_MESSAGES_BUTTON" = "Hide Messages button";
 "HIDE_MESSAGES_BUTTON_DESC" = "Hides the Messages (DMs/connections) button in the top navigation bar.";
+"NATIVE_SHARE_SHEET" = "iOS share menu";
+"NATIVE_SHARE_SHEET_DESC" = "Opens the iPhone share menu instead of YouTube's. The iPhone menu can't send to YouTube chats.";
 "AUTO_HIDE_HOME_INDICATOR" = "Auto-Hide Home Indicator";
 "AUTO_HIDE_HOME_INDICATOR_DESC" = "Automatically Hides the iOS Home Indicator when not interacting with the App.";
 "DISABLE_HINTS" = "Disable hints";

@@ -1110,6 +1110,7 @@ NSString *cacheDescription = [NSString stringWithFormat:@"%@", GetCacheSize()];
 
     group = [page addGroup:LOC(@"SETTINGS_OTHER_CONTROLS")];
     SWITCH2(LOC(@"HIDE_MESSAGES_BUTTON"), LOC(@"HIDE_MESSAGES_BUTTON_DESC"), kHideMessagesButton);
+    SWITCH(LOC(@"NATIVE_SHARE_SHEET"), LOC(@"NATIVE_SHARE_SHEET_DESC"), kNativeShareSheet);
     SWITCH2(LOC(@"AUTO_HIDE_HOME_INDICATOR"), LOC(@"AUTO_HIDE_HOME_INDICATOR_DESC"), kAutoHideHomeBar);
     SWITCH(LOC(@"DISABLE_HINTS"), LOC(@"DISABLE_HINTS_DESC"), kDisableHints);
 

@@ -212,6 +212,8 @@
 "SETTINGS_OTHER_CONTROLS" = "การควบคุมอื่นๆ";
 "HIDE_MESSAGES_BUTTON" = "Hide Messages button";
 "HIDE_MESSAGES_BUTTON_DESC" = "Hides the Messages (DMs/connections) button in the top navigation bar.";
+"NATIVE_SHARE_SHEET" = "iOS share menu";
+"NATIVE_SHARE_SHEET_DESC" = "Opens the iPhone share menu instead of YouTube's. The iPhone menu can't send to YouTube chats.";
 "AUTO_HIDE_HOME_INDICATOR" = "ซ่อนตัวชี้วัดหน้าแรกอัตโนมัติ";
 "AUTO_HIDE_HOME_INDICATOR_DESC" = "ซ่อนตัวชี้วัดหน้าแรกของ iOS เมื่อไม่ได้โต้ตอบกับแอป";
 "DISABLE_HINTS" = "ปิดใช้งานคำแนะนำ";

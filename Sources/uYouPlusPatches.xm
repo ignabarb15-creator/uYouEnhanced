@@ -269,6 +269,8 @@ static BOOL showNativeShareSheet(NSString *serializedShareEntity, UIView *source
         UYTDebugInfo(@"[uYouPlus] intercepted download action-sheet command -> uYou download menu");
         return;
     }
+    // YouTube's own share menu is the only one that can send to YouTube chats.
+    if (!IS_ENABLED(kNativeShareSheet)) return %orig;
     NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:@"serialized_share_entity: \"([^\"]+)\"" options:0 error:nil];
     NSTextCheckingResult *match = [regex firstMatchInString:desc options:0 range:NSMakeRange(0, desc.length)];
     if (!match) return %orig;
@@ -285,6 +287,7 @@ static BOOL showNativeShareSheet(NSString *serializedShareEntity, UIView *source
 
 %hook YTShareEntityEndpointCommandHandler
 - (void)executeWithCommand:(YTICommand *)command entry:(id)entry fromView:(UIView *)fromView sender:(id)sender {
+    if (!IS_ENABLED(kNativeShareSheet)) return %orig;
     NSString *desc = [command description];
     NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:@"serialized_share_entity: \"([^\"]+)\"" options:0 error:nil];
     NSTextCheckingResult *match = [regex firstMatchInString:desc options:0 range:NSMakeRange(0, desc.length)];

@@ -212,6 +212,8 @@
 "SETTINGS_OTHER_CONTROLS" = "其他控件";
 "HIDE_MESSAGES_BUTTON" = "Hide Messages button";
 "HIDE_MESSAGES_BUTTON_DESC" = "Hides the Messages (DMs/connections) button in the top navigation bar.";
+"NATIVE_SHARE_SHEET" = "iOS share menu";
+"NATIVE_SHARE_SHEET_DESC" = "Opens the iPhone share menu instead of YouTube's. The iPhone menu can't send to YouTube chats.";
 "AUTO_HIDE_HOME_INDICATOR" = "自动隐藏主页面小白条";
 "AUTO_HIDE_HOME_INDICATOR_DESC" = "当不与应用程序交互时自动隐藏 iOS 自动隐藏主页面小白条。";
 "DISABLE_HINTS" = "禁用首开介绍";
