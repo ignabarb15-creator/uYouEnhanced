@@ -1258,8 +1258,28 @@ static float UYTHAMPlayerInternalRate(id player) {
 // pick of 1x there counts as the user's choice like in the native menu (#956).
 static BOOL gUYTSpeedButtonPressed = NO;
 
+// Whether this player belongs to the Shorts page. The closest known ancestor
+// decides, so a normal video opened from Shorts still counts as a normal video.
+static BOOL UYTIsShortsPlayer(UIViewController *playerVC) {
+    UIResponder *starts[] = { playerVC.nextResponder, playerVC.parentViewController };
+    for (size_t i = 0; i < sizeof(starts) / sizeof(starts[0]); i++) {
+        for (UIResponder *responder = starts[i]; responder; responder = responder.nextResponder) {
+            NSString *name = NSStringFromClass([responder class]);
+            if ([name hasPrefix:@"YTWatch"]) return NO;
+            if ([name containsString:@"Reel"] || [name containsString:@"Shorts"]) return YES;
+        }
+    }
+    return NO;
+}
+
+// Set when the last player to appear or change speed was the Shorts one. Holding
+// a Short plays it at 2x and letting go sets 1x again, which has to go through.
+// HAMPlayerInternal can't tell whose player it is and may run off the main thread.
+static volatile BOOL gUYTShortsPlayerActive = NO;
+
 static BOOL UYTIsMainVideoPlayer(id playerVC) {
     if (!playerVC) return NO;
+    if (UYTIsShortsPlayer(playerVC)) return NO;
     @try {
         if ([playerVC respondsToSelector:@selector(contentVideoPlayerOverlay)]) {
             id overlay = [playerVC valueForKey:@"contentVideoPlayerOverlay"];
@@ -1304,6 +1324,12 @@ static BOOL UYTIsMainVideoPlayer(id playerVC) {
 // --- Enforce Speed on Player VC Level (#681, #795) ---
 %hook YTPlayerViewController
 - (void)setPlaybackRate:(float)rate {
+    // Shorts keep their own speed: don't save it for normal videos or undo it.
+    gUYTShortsPlayerActive = UYTIsShortsPlayer(self);
+    if (gUYTShortsPlayerActive) {
+        %orig(rate);
+        return;
+    }
     if (gUYTSpeedButtonPressed) {
         UYTSavePlaybackRate(rate, YES);
     } else if (rate == 1.0f && uYouSavedPlaybackRate > 0.0f && uYouSavedPlaybackRate != 1.0f && UYTIsMainVideoPlayer(self)) {
@@ -1322,6 +1348,7 @@ static BOOL UYTIsMainVideoPlayer(id playerVC) {
 - (void)viewDidAppear:(BOOL)animated {
     %orig(animated);
 
+    gUYTShortsPlayerActive = UYTIsShortsPlayer(self);
     if (!UYTIsMainVideoPlayer(self)) return;
 
     // Restore saved playback rate when player appears (on next runloop)
@@ -1343,7 +1370,7 @@ static BOOL UYTIsMainVideoPlayer(id playerVC) {
 // --- Hook the HAM Player to maintain rate (#681, #917) ---
 %hook HAMPlayerInternal
 - (void)setRate:(float)rate {
-    if (rate == 1.0f && uYouSavedPlaybackRate > 0.0f && uYouSavedPlaybackRate != 1.0f) {
+    if (!gUYTShortsPlayerActive && rate == 1.0f && uYouSavedPlaybackRate > 0.0f && uYouSavedPlaybackRate != 1.0f) {
         // Only block the reset if the player is actively playing (not pausing/resuming)
         float currentRate = UYTHAMPlayerInternalRate(self);
         if (currentRate > 0.0f && currentRate != 1.0f) {
@@ -1383,7 +1410,7 @@ static BOOL UYTIsMainVideoPlayer(id playerVC) {
 %group gVarispeedPersistence
 %hook YTPlayerViewController
 - (void)varispeedSwitchController:(id)controller didSelectRate:(float)rate {
-    UYTSavePlaybackRate(rate, YES);
+    if (!UYTIsShortsPlayer(self)) UYTSavePlaybackRate(rate, YES);
     %orig;
 }
 %end
